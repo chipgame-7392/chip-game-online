@@ -682,7 +682,7 @@
         </div>
       </details>
       <div class="rules" style="margin-top:14px">
-        🀄 <b>撳一隻牌</b>揀牌，再撳多次（或打牌掣）打出。🎯 揀嘢掟對手，掟到佢嬲會掟返你，輸緊又嬲爆仲會<b>反檯</b>！💬 撳講嘢掣仲可以 trash talk 串對手（「XX一定好大啦」嗰啲），CPU 會嬲㗎！💥 右上角卓返し（或 F 掣）自己反檯重開。拖動畫面轉視角。
+        🀄 <b>撳一隻牌</b>揀牌，再撳多次（或打牌掣）打出。🎯 揀嘢掟對手，掟到佢嬲會掟返你，輸緊又嬲爆仲會<b>反檯</b>！💬 撳講嘢掣仲可以 trash talk 串對手（「XX一定好大啦」嗰啲），CPU 會嬲㗎！💥 右上角卓返し（或 F 掣）自己反檯重開。單人模式拖動畫面轉視角；連線對局視角固定，唔可以拖動。
       </div>
       <div class="privacyNote">🔒 連線係瀏覽器對瀏覽器直連（加密），唔經任何私人伺服器；每人只會收到自己手牌同公開牌面。對方會見到你嘅 IP 地址；房主部機持有完整牌局，所以只同信得過嘅朋友玩。房號係 <b>6 位數字</b>（開頭可以係 0，照打晒 6 位），用房號入唔到就叫房主 send 邀請 link 俾你，一樣入到。開咗局房間會鎖上，中途入唔到（原玩家斷線重入除外）；房主閂咗頁面，房間就會結束。唔使開戶口，俾個名就入得。<b>同朋友要用同一條最新 link。</b></div>
     </div>
@@ -759,7 +759,7 @@
         <b>Auto options:</b> ⏭ <b>Skip鳴</b> auto-passes pon/chi/kan prompts (never ron — you always decide ron yourself unless Auto和 is on). 🀄 <b>Auto和</b> auto-declares a legal ron/tsumo the moment one appears (no-yaku and furiten hands are never auto-declared). Both default OFF, remembered on this device, and online they only control your own seat — actions still go through the host's normal validation.<br>
         <b>Flip:</b> 卓返し button or F key. Mid-hand it restarts; <b>after a hand is won （食糊後反枱） the match simply continues</b> to the next hand with scores/dealer/honba as settled. No regrets. But watch out — a rival who is <b>losing</b> (last place, well behind) and furious from your throws and lost hands will warn you (💢⚠ 卓返し寸前), and the next hit makes <b>them</b> flip the table. A plush chick can talk them down.<br>
         <b>CPU:</b> rivals play for placement — 爭第一・避第四. They weigh score gaps, the round (especially 南4), hand value and tile danger （現物・筋・壁） before pushing into a riichi, fold cheap hands to safe tiles, protect a lead, and push hard when a win escapes 4th or takes 1st.<br>
-        <b>連線 Online:</b> 開房邀請朋友入嚟，2–4 位真人，唔夠人 CPU 補位。邀請方法：房主撳「邀請朋友」send 邀請 link 俾朋友，朋友撳開入房再 send 回覆 link 返嚟，房主撳開回覆 link 就自動連接；朋友亦可以打 6 位房號或者開入房 link 入房，入唔到就用邀請 link。每人只睇到自己手牌。連線對局用<b>俯瞰視角</b>貼近枱面，張枱填滿畫面、唔顯示玩家模型（名同嬲氣睇頂欄同掟嘢掣；拖動可以轉視角，撳 📷 視点返去俯瞰）；單人模式就保留近距離坐位視角。出牌限時 60 秒、碰／上／和決定 30 秒，逾時或斷線會由 CPU 代打，返嚟撳「接管返嚟」就得；斷線用返同一部機入返同一房號會坐返原位。房主閂頁面房間就結束，下一局由房主撳。<br>
+        <b>連線 Online:</b> 開房邀請朋友入嚟，2–4 位真人，唔夠人 CPU 補位。邀請方法：房主撳「邀請朋友」send 邀請 link 俾朋友，朋友撳開入房再 send 回覆 link 返嚟，房主撳開回覆 link 就自動連接；朋友亦可以打 6 位房號或者開入房 link 入房，入唔到就用邀請 link。每人只睇到自己手牌。連線對局用<b>固定俯瞰視角</b>貼近枱面，張枱填滿畫面、三位玩家照樣顯示（左右玩家喺畫面邊會裁切少少，名同嬲氣亦睇頂欄同掟嘢掣）；<b>連線唔可以拖動轉視角</b>，撳牌出牌照舊。單人模式就保留近距離坐位視角，可以拖動轉視角。出牌限時 60 秒、碰／上／和決定 30 秒，逾時或斷線會由 CPU 代打，返嚟撳「接管返嚟」就得；斷線用返同一部機入返同一房號會坐返原位。房主閂頁面房間就結束，下一局由房主撳。<br>
         <b>Keys:</b> ←/→ select tile · Enter discard · R ron/riichi · P pon · C chi · Space pass/tsumo · 1–6 pick item · Q/W/E throw left/top/right · T trash talk.
       </div>
       <button class="bigBtn" id="helpCloseBtn">閉じる Close</button>
@@ -9012,14 +9012,12 @@ function animateThrow(fromView,targetView,itemKey){
   var item=ITEMS.filter(function(i){return i.key===itemKey;})[0]||ITEMS[0];
   var mesh=buildItemMesh(item.key);
   var from,to;
-  /* online overhead hides the players, so throws fly to/from that
-     seat's table edge (just inside the felt) instead of an off-screen
-     head — the splat stays visible on the table */
-  function seatEdgePos(view){ return seatPos(view,8.15,0,1.05); }
+  /* players are shown in the online view too, so throws fly
+     head-to-head in every mode */
   if(fromView===0)from=new THREE.Vector3(2.4,1.5,9.6);
-  else from=camOverhead?seatEdgePos(fromView):avatarHeadPos(fromView);
+  else from=avatarHeadPos(fromView);
   if(targetView===0){ to=camera.position.clone(); to.y-=1.6; }
-  else to=camOverhead?seatEdgePos(targetView):avatarHeadPos(targetView);
+  else to=avatarHeadPos(targetView);
   mesh.position.copy(from);
   scene.add(mesh);
   projectiles.push({mesh:mesh,from:from,to:to,t:0,dur:0.58,item:item,
@@ -9473,11 +9471,15 @@ function setupInput(){
     if(!pointerDown)return;
     var dx=e.clientX-pointerDown.x, dy=e.clientY-pointerDown.y;
     if(Math.abs(dx)+Math.abs(dy)>9)pointerDown.moved=true;
+    /* 連線對局唔可以 drag 視覺：the online camera is fixed overhead,
+       so a drag never moves it. moved still flags the gesture, so a
+       swipe that starts on a tile cannot turn into a tap/discard on
+       release; a clean tap still selects/discards as before. */
+    if(isOnlineOverhead())return;
     if(pointerDown.moved){
       camAtDefault=false;
       camTargetAz=clamp(pointerDown.az-dx*0.0035,-0.85,0.85);
-      /* overhead online view may drag a little further toward top-down */
-      camTargetEl=clamp(pointerDown.el+dy*0.0028,0.42,camOverhead?1.34:1.25);
+      camTargetEl=clamp(pointerDown.el+dy*0.0028,0.42,1.25);
     }
   });
   canvas.addEventListener("pointerup",function(e){
@@ -9488,7 +9490,7 @@ function setupInput(){
     if(wasDrag||dt>450)return;
     handleTap(e.clientX,e.clientY);
   });
-  canvas.addEventListener("dblclick",function(){ resetCamera(); });
+  canvas.addEventListener("dblclick",function(){ if(!isOnlineOverhead())resetCamera(); });
   document.addEventListener("keydown",function(e){
     initAudio();
     var k=e.key.toLowerCase();
@@ -9521,14 +9523,10 @@ function clickActionByLabel(labels){
 function handleTap(cx,cy){
   var ndc=new THREE.Vector2((cx/window.innerWidth)*2-1,-(cy/window.innerHeight)*2+1);
   raycaster.setFromCamera(ndc,camera);
-  /* avatars first (throw target) — but not in the online overhead
-     view, where the players are hidden: their invisible hit spheres
-     must not steal taps near the table edge (the 🎯 target buttons
-     still throw at each seat) */
-  if(!camOverhead){
-    var hits=raycaster.intersectObjects([avatars[1].hit,avatars[2].hit,avatars[3].hit],false);
-    if(hits.length){ throwAt(hits[0].object.userData.avatarSeat); return; }
-  }
+  /* avatars first (throw target) — shown in every mode now, online
+     included; the 🎯 target buttons throw at each seat too */
+  var hits=raycaster.intersectObjects([avatars[1].hit,avatars[2].hit,avatars[3].hit],false);
+  if(hits.length){ throwAt(hits[0].object.userData.avatarSeat); return; }
   /* player hand tiles */
   var handMeshes=[];
   G.hands[0].forEach(function(id){
@@ -9599,15 +9597,16 @@ function selectItem(key){
    every opponent's hand/meld row including the side players' 碰/上/槓
    at their furthest reach, and the far opponent with his name plate.
    The near table edge and corners crop away like a first-person seat.
-   Online matches instead use a 俯瞰 overhead view on every screen size,
-   pulled in close so the TABLE fills the clear area: only the felt
-   (all four 牌河 6-per-row, walls incl. the dead-wall ドラ表示牌，
-   every 碰/上/槓 meld row, opponent hand rows and the centre console)
-   is fitted. The player characters are not shown at all in this view
-   (onResize hides the avatar groups; names/anger live in the HUD chips
-   and throw-target buttons), so no screen space is spent on bodies
-   beyond the felt edge and every pool tile reads as large as the
-   clear area allows. The wooden rim beyond the felt may crop. */
+   Online matches instead use a fixed 俯瞰 overhead view on every
+   screen size (no camera drag — see setupInput), pulled in close so
+   the TABLE fills the clear area: the felt (all four 牌河 6-per-row,
+   walls incl. the dead-wall ドラ表示牌， every 碰/上/槓 meld row,
+   opponent hand rows and the centre console) plus the three player
+   characters at the table edge. The far player fits whole; the side
+   players are fitted only to just inside their head centre, so on a narrow
+   portrait phone their outer shoulder/chair crops at the screen edge
+   and pool tiles stay as large as possible. On wider screens the
+   height limit leaves side margins and everyone fits whole. */
 var FRAME_POINTS=null, CLOSE_FRAME_POINTS=null, OVERHEAD_FRAME_POINTS=null;
 function framePoints(close,overhead){
   if(overhead&&OVERHEAD_FRAME_POINTS)return OVERHEAD_FRAME_POINTS;
@@ -9615,7 +9614,7 @@ function framePoints(close,overhead){
   if(!close&&!overhead&&FRAME_POINTS)return FRAME_POINTS;
   var pts=[];
   var boxes=overhead?[
-    [-8.55,8.55,-0.10,0.08,-8.55,8.55],          /* felt only — table fills the screen */
+    [-9.28,9.28,-0.92,0.08,-9.28,9.28],          /* tabletop + rim — table fills the screen */
     /* discard pools: 6 per row, 4th row outer edge at radius 5.68 */
     [-2.08,2.08,0,0.56,1.92,5.68],              /* your pool */
     [-2.08,2.08,0,0.56,-5.68,-1.92],            /* far pool */
@@ -9634,7 +9633,20 @@ function framePoints(close,overhead){
     [-8.34,-7.12,0,0.62,-5.38,5.38],
     [7.48,8.24,0,0.96,-4.72,4.72],
     [-8.24,-7.48,0,0.96,-4.72,4.72],
-    [-5.62,5.62,0,0.96,-8.34,-7.12]             /* far hand+meld row */
+    [-5.62,5.62,0,0.96,-8.34,-7.12],            /* far hand+meld row */
+    /* players (online they sit a touch closer/smaller: radius 10.10,
+       scale 0.83 — see onResize). Far player whole; side players only
+       to x=±9.90, just inside their head centre, so heads/shoulders
+       show at the table edge while the outer shoulder and chair crop
+       at a portrait screen edge instead of shrinking the whole table.
+       Split body/head boxes keep empty corners (above the chair)
+       from inflating the fit. */
+    [-1.05,1.05,-1.70,0.80,-11.20,-9.05],       /* Bao chair/torso */
+    [-0.78,0.78,0.10,1.82,-10.88,-9.32],        /* Bao head */
+    [8.55,9.90,-1.70,0.80,-1.05,1.05],         /* Mika chair/torso (cropped) */
+    [-9.90,-8.55,-1.70,0.80,-1.05,1.05],       /* Yuki chair/torso (cropped) */
+    [9.32,9.90,0.10,1.82,-0.72,0.72],          /* Mika head (half) */
+    [-9.90,-9.32,0.10,1.82,-0.72,0.72]         /* Yuki head (half) */
   ]:close?[
     /* discard pools: 6 per row, 4th row outer edge at radius 5.68 */
     [-2.08,2.08,0,0.56,1.92,5.68],              /* your pool */
@@ -9669,8 +9681,15 @@ function framePoints(close,overhead){
     }); });
   });
   if(overhead){
-    /* no name-plate reserve: the avatars (plates included) are hidden
-       in the overhead view, so nothing beyond the felt is fitted */
+    /* name plates are billboards: reserve their screen size too.
+       Online plates are smaller (2.35 wide, parent scale 0.83) and sit
+       at radius ~9.3, so the side plates may kiss the portrait edge
+       but stay readable; names also live in the HUD chips. */
+    [[2.57,1.65,-9.81],[9.31,2.09,0],[-9.31,2.09,0]].forEach(function(c){
+      [-0.59,0.59].forEach(function(dx){ [-0.25,0.25].forEach(function(dy){
+        pts.push(new THREE.Vector3(c[0]+dx,c[1]+dy,c[2]));
+      }); });
+    });
     OVERHEAD_FRAME_POINTS=pts;
   } else if(!close){
     /* name plates are billboards: reserve their screen width/height too */
@@ -9739,6 +9758,10 @@ function onResize(){
      Single-player framing below is unchanged. */
   var overhead=isOnlineOverhead();
   camOverhead=overhead;
+  /* fixed online view: no 📷 reset button to suggest the camera can
+     move; single-player keeps it (and drag) exactly as before */
+  var camBtnEl=$("camBtn");
+  if(camBtnEl)camBtnEl.style.display=overhead?"none":"";
   var frameMode=overhead||aspect<1.45||landscapePhone;
   /* phones get the close seated view; squarer desktop windows keep the
      whole-table framing, and wide desktop is untouched below */
@@ -9746,13 +9769,12 @@ function onResize(){
   camCloseMobile=mobileClose;
   if(frameMode){
     if(overhead){
-      /* high overhead angle: portrait phones can afford ~68° (the fit is
-         width-limited, so the extra height is free and flat discard
-         faces read almost straight-on); landscape screens trade a
-         little angle for a bigger table, since height is the limit.
-         A narrower lens than the seated view keeps far pools from
-         shrinking away in perspective. */
-      camDefaultEl=landscapePhone?1.00:(portrait?1.18:1.10);
+      /* fixed overhead angle, lower than a pure top-down so the
+         players' faces and shoulders read at the table edge while
+         flat discard faces still face the camera (~58° portrait,
+         ~54° landscape). A narrower lens than the seated view keeps
+         far pools from shrinking away in perspective. */
+      camDefaultEl=landscapePhone?0.90:(portrait?1.02:0.95);
       camera.fov=landscapePhone?52
         :(portrait?clamp(62-10*aspect,54,60):(aspect<1.45?50:47));
     } else {
@@ -9829,16 +9851,18 @@ function onResize(){
   }
   for(var p=1;p<4;p++){
     if(!avatars[p])continue;
-    /* 連線俯瞰：唔顯示玩家 — hide the whole avatar group (body, chair,
-       name/mood sprites) so the table alone fills the screen; names and
-       anger stay readable in the HUD chips + throw-target buttons, and
-       speech bubbles still anchor (clamped) at that seat's table edge.
-       Leaving the online match restores the seated single-player view
-       with everyone back in their chairs. */
-    avatars[p].group.visible=!overhead;
+    /* 連線顯示返 Player: everyone stays visible in the online view.
+       Online they sit a touch closer to the table and slightly
+       smaller (radius 10.10 / scale 0.83 vs 10.55 / 0.88) so heads
+       and shoulders hug the table edge and the table can fill more
+       of the screen; leaving the match restores the single-player
+       seating exactly. Speech bubbles anchor at their heads. */
+    avatars[p].group.visible=true;
+    avatars[p].basePos.copy(seatPos(p,overhead?10.10:10.55,0,-0.72));
+    avatars[p].viewScale=overhead?0.83:0.88;
     if(avatars[p].nameSp)
-      avatars[p].nameSp.scale.set(frameMode?2.95:2.25,
-                                  frameMode?0.74:0.56,1);
+      avatars[p].nameSp.scale.set(overhead?2.35:(frameMode?2.95:2.25),
+                                  overhead?0.60:(frameMode?0.74:0.56),1);
   }
   if(G&&tiles.length)renderHand();
   positionTenpaiPlate();
@@ -9962,7 +9986,8 @@ function stepScene(dt){
     a.group.position.copy(a.basePos);
     a.group.position.y+=bob+hop;
     a.group.position.x+=shakeX;
-    a.group.scale.set(0.88*(2-squash>1.25?1.12:1/Math.sqrt(squash)),0.88*squash,0.88/Math.sqrt(squash));
+    var vs=a.viewScale||0.88;
+    a.group.scale.set(vs*(2-squash>1.25?1.12:1/Math.sqrt(squash)),vs*squash,vs/Math.sqrt(squash));
     a.head.rotation.z=Math.sin(clockT*1.1+a.phase)*0.045;
     a.head.rotation.y=Math.sin(clockT*0.6+a.phase*2)*0.10;
     /* speech bubble projection */
@@ -13340,8 +13365,9 @@ window.MJ={NET:NET,testProtocol:mjTestProtocol,testJoin:mjTestJoin,testAI:mjTest
   trashLines:TRASH_LINES,trashText:trashText,applyTrashTalk:applyTrashTalk,
   UI:UI,autoCallChoice:autoCallChoice,toggleAutoOption:toggleAutoOption,
   cameraState:function(){ return {overhead:camOverhead,el:camEl,az:camAz,
-    targetEl:camTargetEl,defaultEl:camDefaultEl,dist:camDist,
-    atDefault:camAtDefault,closeMobile:camCloseMobile,
+    targetEl:camTargetEl,targetAz:camTargetAz,defaultEl:camDefaultEl,dist:camDist,
+    atDefault:camAtDefault,closeMobile:camCloseMobile,dragLocked:isOnlineOverhead(),
+    playersVisible:[1,2,3].map(function(p){return !!(avatars[p]&&avatars[p].group.visible);}),
     fov:camera?camera.fov:null,safeRect:frameSafeRect}; },
   applyCameraDefault:applyCameraDefault,resetCamera:resetCamera,
   isOnlineOverhead:isOnlineOverhead};
